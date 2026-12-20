@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10262c"><meta name="robots" content="noindex,nofollow">
+<title>THOTH — Modular handheld studies</title>
+<meta name="description" content="One cartridge, three bodies. Explore the 3D prototypes, try different displays and model the power budget for a bike computer.">
+<meta property="og:title" content="THOTH — Modular handheld studies">
+<meta property="og:type" content="website">
+<meta property="og:description" content="One cartridge, three bodies. Explore the 3D prototypes, try different displays and model the power budget for a bike computer.">
+<meta property="og:url" content="https://www.146lab.com/thoth/">
+<meta property="og:image" content="https://www.146lab.com/thoth/hero.png">
+<meta property="og:image:alt" content="THOTH H1 handheld with a cream case and orange controls">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="main.css"><script defer src="main.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap line">
+<a class="brand" href="#top"><img width="29" height="29" alt="" src="mark.svg"> THOTH <span>/ Design studies</span></a>
+<nav aria-label="Studies"><a href="#platform">Platform</a><a href="#hardware">Models</a><a href="#cartridges">Cartridges</a><a href="#economics">Costs</a><a href="#archive">Origins</a><a href="#files">Files ↓</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="wrap opening">
+<div class="pitch">
+<div class="stamp"><i></i> HARDWARE RESEARCH &nbsp; / &nbsp; DEC 2026</div>
+<h1>THOTH<span>.</span></h1>
+<p class="subtitle">A handheld built around<br>swappable cartridges.</p>
+<p>What could a pocket computer, a widescreen gaming handheld and a bike computer share? Start with the cartridge, then see where the hardware has to change.</p>
+<div class="actions"><a class="action" href="platform.html">Compare all three bodies <b>↗</b></a><a class="quiet" href="h1.html">Open H1 in 3D ↗</a></div>
+</div>
+<figure class="specimen" aria-label="H1 still views">
+<div class="photo">
+<div class="cross tl">+</div><div class="cross tr">+</div><div class="cross bl">+</div><div class="cross br">+</div>
+<a href="h1.html" aria-label="Open the 3D handheld viewer"><img id="product" fetchpriority="high" src="hero.png" alt="THOTH H1 with 3.5 inch screen and physical controls"></a>
+<span id="viewno">01 / 04</span><span class="scale">H1 &nbsp; / &nbsp; REV A</span>
+</div>
+<figcaption class="tabs" aria-label="Choose view"><button data-img="hero" aria-pressed="true">Front</button><button data-img="back" aria-pressed="false">Rear</button><button data-img="slot" aria-pressed="false">Bay</button><button data-img="layers" aria-pressed="false">Layers</button></figcaption>
+</figure>
+</div></div>
+<section class="wrap chapter" id="platform">
+<div class="number">01<span></span> PLATFORM</div>
+<div class="split"><h2>One cartridge,<br>three bodies.</h2><div><p class="lead">Two handhelds could share a 60 × 60 mm CM5 carrier. The bike computer is only 57.8 mm wide. Give it a smaller controller and let it read the same sensor cartridge.</p><p>Try rotating the dock, forcing the carrier into the smaller body, or waking Linux for a few minutes each hour. The power model shows how much riding time each choice costs.</p><a class="arrow" href="platform.html">Open the layout and battery simulator ↗</a></div></div>
+<a href="platform.html" class="blueprint" aria-label="Open the three form factor simulator">
+<div class="line"><strong>REAR PLAN &nbsp; / &nbsp; SAME SCALE</strong><span>mm &nbsp; +</span></div>
+<svg viewBox="0 0 476 177" role="img" aria-label="A green compute board and an orange cartridge in the two larger bodies. Only the cartridge fits in the bike computer.">
+<defs>
+<g id="cm"><rect width="60" height="60" rx="3" fill="#174440"/><rect x="2.5" y="6" width="55" height="40" rx="2" fill="#9adbc1"/><path d="M7 3h46M7 49h46" stroke="#ebbd72" stroke-width="2" stroke-dasharray=".6 .7"/><text x="30" y="29">CM5</text></g>
+<g id="bay"><rect width="55.8" height="49.325" rx="2" fill="#ec6435"/><rect x="3.7" y="3" width="48.4" height="44.6" rx="2" fill="#ffb38b"/><path d="M28 34v9m-4-4 4 4 4-4" stroke="#ae4e31" fill="none"/><text x="28" y="25">BAY</text></g>
+</defs>
+<g fill="#fffdf5" stroke="#385655" stroke-width=".7"><rect x="8" y="7" width="88" height="144" rx="10"/><rect x="124" y="31" width="220.4" height="96" rx="12"/><rect x="388" y="36" width="57.8" height="85.1" rx="7"/></g>
+<use href="#cm" x="22" y="14"/><use href="#bay" x="24" y="100"/>
+<g fill="#dce4df"><rect x="131" y="42" width="27" height="74" rx="6"/><rect x="310" y="42" width="27" height="74" rx="6"/></g>
+<use href="#cm" x="168" y="36"/><use href="#bay" x="240" y="74"/>
+<text x="417" y="54">MCU</text><g transform="translate(392 118) rotate(-90)"><use href="#bay"/></g>
+<text x="52" y="166">88 × 144</text><text x="234" y="141">220.4 × 96</text><text x="417" y="135">57.8 × 85.1</text>
+</svg>
+<div class="legend"><span>CM5 carrier</span><span>Cartridge dock</span><span>MCU = microcontroller</span></div>
+</a>
+<p class="fine">Plan view only. H1 uses a full Pi 5 in the first physical concept below. The shared CM5 carrier is a proposal for a later revision.</p>
+</section>
+<section class="wrap chapter" id="hardware">
+<div class="number">02<span></span> HANDHELDS</div>
+<h2>Which shell should we try first?</h2>
+<div class="pair">
+<article><a class="picture" href="h1.html"><img src="layers.png" alt="Exploded layers of the H1" loading="lazy"><em>3D ↗</em></a>
+<span class="tag">H1 &nbsp; / &nbsp; FULL PI 5</span><h3>Vertical handheld</h3>
+<p>The 3.5″ display sits above physical controls. The cartridge slides in behind the battery. The shell is 36 mm thick, or 39 mm including the D-pad. Use Layers to inspect the space between the screen and rear cover.</p>
+<div class="links"><a href="h1.html">Rotate H1 ↗</a><a href="H1-scale.pdf">Actual size PDF</a><a href="H1-grip.stl" download>Grip STL ↓</a></div></article>
+<article><a class="picture fitted" href="pocketterm.html"><img src="fitted.png" alt="PocketTerm35 rear with a cartridge installed" loading="lazy"><em>3D ↗</em></a>
+<span class="tag">WAVESHARE &nbsp; / &nbsp; STOCK ENCLOSURE</span><h3>PocketTerm35 retrofit</h3>
+<p>The stock back steps down by 17 mm below the Pi. A regular dock and cartridge would fit in that step, leaving about 3.3 mm before the thickest part of the shell. Compare Stock and Profile to see why. The dock STEP aligns with the <a href="https://docs.waveshare.com/PocketTerm35/Resources-And-Documents">original Waveshare CAD</a>.</p>
+<div class="links"><a href="pocketterm.html">Check the fit ↗</a><a href="pocketterm-fit.html">Depth drawing</a><a href="pocketterm-dock.step" download>Dock STEP ↓</a></div></article>
+</div>
+<article class="wide"><div><span class="tag">LANDSCAPE &nbsp; / &nbsp; FOUR DISPLAYS</span><h3>How wide is too wide?</h3>
+<p>The 5.5″ AMOLED gives a 220.4 mm body with 40 mm grips. Compare it with two LCDs and a larger AMOLED. Change the grip width and power supply, then print a full-size outline.</p>
+<div class="links"><a href="displays.html">Try the display planner ↗</a><a href="landscape.pdf">Four outlines PDF</a></div></div>
+<a href="displays.html" class="display"><img loading="lazy" src="display.png" alt="Landscape display and control positions"></a></article>
+</section>
+<section class="module" id="cartridges"><div class="wrap chapter">
+<div class="number">03<span></span> CARTRIDGES</div>
+<div class="split"><h2>How much bulk<br>does Ethernet add?</h2><div><p class="lead">The network cartridge keeps the same rails. A full-size RJ45 socket needs a raised section measuring 22 × 25 mm.</p><p>A second Wi-Fi radio, USB hub and 2.5 GbE controller fit in the board sketch. We still need to route the board, test antenna placement, measure heat and make sure unplugging a cable won't pull the cartridge out.</p></div></div>
+<div class="depth"><div>
+<div class="tabs"><button aria-pressed="false" data-depth="normal">Standard</button><button aria-pressed="true" data-depth="network">Networking</button></div>
+<svg viewBox="0 0 260 172" role="img" aria-label="Shell profile and rear view with a local raised socket">
+<g fill="#d9e3dc" stroke="#769292" stroke-width=".6"><rect x="14" y="12" width="88" height="144" rx="9.5"/><rect x="151" y="12" width="36" height="144" rx="4"/></g>
+<g fill="#365153"><rect x="148" y="99" width="3" height="31" rx=".7"/><rect x="30.1" y="106" width="55.8" height="49.5" rx="2"/><circle cx="69" cy="68" r="15"/><path d="M31 49h13m-13 4h13m-13 4h13m-13 4h13m-13 4h13" stroke="#365153" stroke-width="1.3"/></g>
+<g fill="#ffb28b"><rect x="33.8" y="110.9" width="48.4" height="44.6" rx="3"/><rect x="177.8" y="110.9" width="8.8" height="44.6" rx="1"/></g>
+<g id="bump"><g fill="#fc6633"><rect x="47" y="130.5" width="22" height="25" rx="1.8"/><rect x="186" y="130.5" width="12.8" height="25" rx="1.3"/></g>
+<rect x="183.5" y="134" width="13.8" height="21.5" rx=".6" fill="#17323a"/>
+<path d="M196 128l14-17h40" stroke="#ff885a" stroke-width=".65" fill="none"/><text x="230" y="106">+11.8 mm</text></g>
+<text x="58" y="166">REAR</text><text x="169" y="166">SIDE</text>
+</svg></div>
+<div><div class="readouts" aria-live="polite">
+<div><strong id="cartdepth">21</strong> mm<span>Cartridge maximum</span></div>
+<div><strong id="bodydepth">47.8</strong> mm<span>Body at socket</span></div>
+<div><strong id="totaldepth">50.8</strong> mm<span>Overall with controls</span></div></div>
+<p id="depthnote">The connector adds 11.8 mm at the centre. Both grip edges stay at 36 mm. The bounding depth spans the bump and D-pad at different positions.</p>
+<div class="links"><a href="network.pdf">1:1 fit sheet ↗</a><a href="network.stl" download>Cartridge STL ↓</a><a href="bump.stl" download>Bump STL ↓</a></div></div></div>
+<details><summary>Which parts set the height?</summary><p>The <a href="https://abracon.com/Magnetics/ARJM11.pdf#page=10">Abracon tab-up jack</a> takes 13.8 mm before walls, the PCB and pin clearance. The <a href="https://www.lb-link.com/M8821CU1-1T1R-802-11a-b-g-n-ac-WiFi-BT-Compliant-Module-pd594696668.html">Wi-Fi module</a> takes 1.6 mm. The <a href="https://www.asix.com.tw/en/product/USBEthernet/Super-Speed_USB_Ethernet/AX88279">Ethernet controller</a> and <a href="https://www.ti.com/product/TUSB8020B">two-port hub</a> share a USB 3 connection to the host. A path through the Pi's 1 GbE jack still has a gigabit ceiling.</p></details>
+<details><summary>What else belongs in the slot?</summary>
+<p><b>Audio</b> — Try a USB DAC and headphone amplifier. Measure noise while the radios and display are active.</p>
+<p><b>Outdoors</b> — Give a GNSS or LoRa cartridge a low-power interface so a bike host can log a trip while Linux stays off.</p>
+<p><b>Radio</b> — Budget antenna space and sustained USB bandwidth for a receiving SDR.</p>
+<p><b>AI and storage</b> — Reserve PCIe for internal hardware in the first prototype. Use USB for removable modules and test power sequencing, device removal and safe ejection before promising hot swap.</p></details>
+</div></section>
+<section id="economics" class="chapter wrap">
+<div class="number">04<span></span> ECONOMICS</div>
+<div class="split"><h2>Full Pi 5 or a<br>custom carrier?</h2><div><p class="lead">Start with the Pi 5 already on the bench. At €5.50 saved per unit, a CM5 design needs 1,364 sales to recover €7,500 in extra development.</p>
+<p>The result changes with connectors, cables and assembly time. In the simple build the CM5 costs more per unit. In the more complex build the crossover drops to 653 units. These scenarios compare the compute options only.</p><a class="arrow" href="compute.html">Change the assumptions ↗</a></div></div>
+<details><summary>What should we buy off the shelf?</summary><p>Use a stock display and printed enclosure for the first two builds. Waveshare publishes <a href="https://docs.waveshare.com/PocketTerm35/Resources-And-Documents">PocketTerm35 CAD resources</a> and sells a <a href="https://www.waveshare.com/cm5-dual-eth-4g-5g-base.htm">CM5 dual Ethernet carrier</a> that could test the network idea on a bench. Its 99.6 × 87 mm board exceeds our carrier target.</p><p>Waveshare's <a href="https://www.waveshare.com/customization.html">display programme</a> lists minimums of 500 for adaptations and 1,000 for full custom work. A complete handheld would need a separate quote.</p></details>
+</section>
+<section class="chapter wrap" id="archive">
+<div class="number">05<span></span> ORIGINS</div>
+<div class="wide origin"><div><h2>The Flipper <br>backpack.</h2><p>THOTH began as a way to add Linux, Wi-Fi and LoRa to a Flipper Zero. With the CM5 backpack, depth grew from 25.6 to 40.46 mm. The dual-TPU concept reached 49.16 mm. At that size, a dedicated screen and controls became worth exploring.</p>
+<div class="links"><a href="backpack.html">Compare both in 3D ↗</a><a href="print.html">Explode the fit test ↗</a></div></div>
+<a class="picture" href="backpack.html"><img src="pack.png" loading="lazy" alt="Exploded snap-on accelerator and Flipper backpack"></a></div>
+<details><summary>How did the backpack design evolve?</summary>
+<p><a href="original.pdf">Initial fit</a> · The small Pi concept aimed to preserve the outline of an existing backpack. <a href="usb-c.pdf">USB-C networking</a> explored one cable for laptop networking and power.</p>
+<p><a href="cm5.pdf">CM5 carrier</a> · Moving to a compute module made PCIe expansion possible. <a href="snap.pdf">Snap-on expansion</a> brought the high-speed connector and LoRa into the design.</p>
+<p><a href="two-boards.pdf">D.2 board plans</a> · One custom carrier holds the compute module and radios. A second board belongs to the optional accelerator. Its dual TPU needs additional PCIe hardware.</p>
+<p><a href="board.pdf">D.3 WROOM revision</a> · A 3.6 mm radio fits the 4 mm cavity on paper. The 0.4 mm gap is a good reason to print the gauges before placing any order.</p></details>
+<details id="batch"><summary>What would a run of 20 to 1,500 backpacks cost?</summary>
+<p>These figures apply to the proposed universal CM4/CM5 backpack kit. The buyer supplies the Flipper and compute module. The kit includes a nylon case and excludes the optional accelerator. Compatibility still needs testing.</p>
+<div class="batchrow"><label for="qty">Batch size</label><select id="qty"><option value="0">20 kits</option><option value="1">50 kits</option><option value="2">100 kits</option><option value="3">1,500 kits</option></select></div>
+<div class="readouts" aria-live="polite"><div><strong id="each"></strong><span>Finished kit</span></div><div><strong id="stock"></strong><span>Inventory</span></div><div><strong id="cash"></strong><span>With reserve and pilot</span></div></div>
+<p class="fine">Planning rate of $1.0704 per euro. Cash includes a 10% reserve and $751.53 for pilot units and test modules. Engineering, certification, tooling, tax, returns and unsold units are excluded. Orders above 20 require a manual quote. <a href="elecrow.xlsx" download>Open the assumptions ↓</a></p></details>
+</section>
+<section class="chapter wrap" id="files"><div class="number">06<span></span> LIBRARY</div>
+<div class="split"><h2>Print, test, revise.</h2><p>Try the H1 grip first. Print flat back down in millimetres, then tape the small bump to the lower centre, 0.5 mm above the bottom edge. The cartridge dummy is a separate size test. All prints are inert.</p></div>
+<div class="library">
+<div><h3>Handheld</h3><a href="H1-scale.pdf">Actual-size H1 <span>PDF</span></a><a href="H1-grip.stl" download>H1 grip <span>STL</span></a><a href="H1.glb" download>H1 assembly <span>GLB</span></a><a href="landscape.pdf">Four displays <span>PDF</span></a><a href="pocketterm-fit.html">PocketTerm35 fit <span>Print</span></a><a href="pocketterm-dock.step" download>PocketTerm35 dock <span>STEP</span></a></div>
+<div><h3>Cartridge &amp; backpack</h3><a href="network.pdf">Networking study <span>PDF</span></a><a href="bump.stl" download>Raised socket <span>STL</span></a><a href="network.stl" download>Cartridge dummy <span>STL</span></a><a href="backpack.zip" download>Backpack print set <span>ZIP</span></a><a href="backpack.step" download>Everyday assembly <span>STEP</span></a><a href="expanded.step" download>Expanded assembly <span>STEP</span></a><a href="layout.kicad_pcb" download>Unrouted placement <span>KiCad</span></a></div>
+<div><h3>Backpack budgets</h3><a href="budget.xlsx" download>European prototype <span>XLSX</span></a><a href="prototypes.xlsx" download>Two carriers <span>XLSX</span></a><a href="sourcing.xlsx" download>PCBWay sourcing <span>XLSX</span></a><a href="production.xlsx" download>100 and 150 units <span>XLSX</span></a><a href="pilot.xlsx" download>Elecrow pilot <span>XLSX</span></a><a href="elecrow.xlsx" download>20 to 1,500 kits <span>XLSX</span></a></div>
+</div>
+<p class="fine">Use A4 at 100% and check the scale bar. The drawings and CAD models test space and handling. Engineering, electrical verification and safety testing are still open. Costs are December 2026 planning estimates.</p>
+</section>
+</main><footer><div class="wrap line"><a class="brand" href="#top"><img alt="" width="24" height="24" src="mark.svg"> THOTH ↑</a><div class="links"><a href="credits.txt">Sources</a><a href="Flipper-license.txt">Flipper licence</a><a href="Pi-license.txt">Raspberry Pi licence</a><a href="three-license.txt">Three.js licence</a></div></div></footer>
+</body></html>

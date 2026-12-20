@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THOTH / Landscape grip study</title><link rel="icon" href="mark.svg"><meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f34;background:#dfe7e5;font:15px/1.35 Helvetica Neue,Arial,sans-serif}
+nav,main,footer{max-width:1120px;margin:18px auto;padding:0 12px}
+nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+label{display:flex;align-items:center;gap:6px}input{accent-color:#e35c31;color:#142f34}input[type=number]{width:64px;font-size:16px;padding:5px;border:0;border-radius:4px}button{background:#16373c;color:white;border:0;border-radius:6px;padding:10px 18px;font-weight:bold;cursor:pointer}
+svg{display:block;width:100%;margin-bottom:20px;background:#fff;box-shadow:0 5px 15px #102e3415}a{color:inherit}footer{font-size:14px}
+@page{size:A4 landscape;margin:0}
+@media print{body{background:white}nav,footer{display:none}main{max-width:none;padding:0;margin:0}svg{width:297mm;height:210mm;margin:0;box-shadow:none;break-after:page;print-color-adjust:exact}svg:last-child{break-after:auto}}
+</style><style>.panel-info{display:none}@media screen and (max-width:800px){.panel-info{display:block;margin:24px 0 10px;line-height:1.55}.panel-info b{font-size:18px}nav label{min-height:32px}}</style><link rel="stylesheet" href="study.css"><div class="study-bar"><a href="./#hardware">← THOTH studies</a><a href="./#files">Files ↗</a></div>
+<nav><strong>THOTH / Prototype planner</strong>
+<label>Each grip <input type="range" min="32" max="44" value="40" id="grip"><output id="g"></output></label>
+<label>Other parts €<input id="parts" type="number" value="70" min="0" max="999"></label>
+<label><input id="cell" type="checkbox">Internal power +€55</label>
+<button id="paper">Print A4 at 100%</button></nav>
+<main></main>
+<footer>Estimate for an existing Pi 5 and home-printed shell. The €70 starting allowance covers controls, cooling, cables, sound, hardware and printing. It assumes an existing external supply. Battery, power board and packaging need separate fit checks. Excludes freight, failed prints, module electronics and labour. Panel prices are retail references and can vary with tax and stock. The 5.5″ active area is inferred from its nominal diagonal. Each option uses the same 40 mm control layout at the default setting. The terminal is sample artwork. On paper, select A4 landscape, 100% scale, no headers or margins. Verify the 50 mm line.</footer>
+<script src="displays.js"></script></html>

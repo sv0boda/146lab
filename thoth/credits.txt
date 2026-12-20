@@ -1,0 +1,17 @@
+THOTH | Concept models and source references
+
+H1 uses envelope measurements from the Raspberry Pi 5 drawing and STEP model and the Waveshare 3.5 inch DSI LCD (E). See Pi-license.txt and three-license.txt.
+https://pip.raspberrypi.com/categories/892-raspberry-pi-5
+https://www.waveshare.com/wiki/3.5inch_DSI_LCD_(E)
+
+PocketTerm35 rear housing and original assembly reference from Waveshare. The proposed dock is an overlay on that assembly. The supplier's rights apply to the underlying model. Confirm terms before redistributing.
+https://docs.waveshare.com/PocketTerm35/Resources-And-Documents
+
+Backpack model D.1 uses the Flipper Devices production body, repositioned and tessellated under GPL-3.0. See Flipper-license.txt.
+https://github.com/flipperdevices/flipperzero-3d-models/blob/dff3b17f58a3ec59b8d7104d6c37f450691758a4/flipper-zero/body-3d/flipper-zero-body-3d.stp
+
+The simplified backpack outline is adapted from Chrismettal's Binary-6 Raspberry Pi board under CC BY-SA 4.0.
+https://github.com/Chrismettal/flipper-zero-backpacks/blob/master/pcb/Raspberry/Raspberry.kicad_pcb
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Three.js rendering software is provided under the MIT license. See three-license.txt.

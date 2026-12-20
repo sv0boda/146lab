@@ -61,5 +61,7 @@ await put('rss.xml',(await fs.readFile(path.join(root,'rss.xml'),'utf8')).replac
 await put('robots.txt',`User-agent: *\nAllow: /\nDisallow: /tracker/\nDisallow: /kurin/interviews/\nSitemap: ${origin}/sitemap.xml\n`);
 await put('sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/',...routes.filter(r=>r.startsWith('/study/index/'))].map(r=>`<url><loc>${origin+escape(r)}</loc></url>`).join('')}</urlset>`);
 await put('404.html',`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · 146 Lab</title><link rel="stylesheet" href="/assets/lab.css"><link rel="stylesheet" href="/assets/six-studies.css"></head><body class="six v-index"><main class="reading-page"><h1>That page isn’t here.</h1><p><a href="/study/index/">Browse the lab</a> or <a href="/study/index/all/">find a page in the index</a>.</p></main></body></html>`);
+// Direct link only. Keep the study outside route discovery, feeds, analytics and the sitemap.
+await copy('thoth');
 await put('.nojekyll','');
 console.log(`Release packaged: ${routes.length} pages, entrance, legacy redirects, feeds and unchanged tracker.`);

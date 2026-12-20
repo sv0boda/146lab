@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THOTH / Which compute board pays off?</title><link rel="icon" href="mark.svg"><meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px;max-width:1180px;background:#eef2ed;color:#173338;font:15px/1.45 system-ui,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-.04em;margin:8px 0 12px}p{margin:8px 0}h2{font-size:18px;margin:0 0 12px}small,footer{font-size:13px;color:#496469}b{font-weight:650}button,select,input{font:inherit;color:inherit;padding:5px;border:1px solid #becfca;background:white;border-radius:6px;max-width:100%}button{cursor:pointer;padding:7px 12px}button:hover{background:#d9ebe4}label{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0;font-size:14px}
+input{width:93px;text-align:right;font-size:16px;font-variant-numeric:tabular-nums}select{font-size:14px}article{background:white;border:1px solid #dae2dd;padding:20px;border-radius:14px;min-width:0}main,.stats,.inputs{display:grid;gap:14px;margin:16px 0}main{grid-template-columns:1.15fr 1fr}.stats,.inputs{grid-template-columns:repeat(3,1fr)}.stats article{background:#153b3f;color:#fff;border:0}.stats strong{font-size:28px;display:block;margin:4px 0;color:#a6f2d6}.stats small{color:#dce7e5}.flag{color:#a63d13;font:bold 12px monospace;letter-spacing:.13em}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;text-align:right}td,th{border-bottom:1px solid #e3ebe9;padding:7px 3px}th:first-child,td:first-child{text-align:left}th{font-size:12px}tr:last-child td{border-bottom:0}tr.pick{background:#e2f5ee}.pos{color:#00604f}.neg{color:#a54017}a{color:#096662}footer{margin:18px 0}#note{background:#fff0d9;border-radius:7px;padding:12px} .row{display:flex;gap:5px;flex-wrap:wrap} .row button{font-size:12px;padding:5px 8px}summary{cursor:pointer;font-weight:600}li{margin-bottom:5px}
+@media(max-width:910px){.inputs{grid-template-columns:1fr 1fr}main{grid-template-columns:1fr}}
+@media(max-width:640px){body{padding:12px}article{padding:14px}.stats,.inputs{grid-template-columns:1fr;gap:7px}.stats article{padding:10px 14px}.stats strong{display:inline;float:right;font-size:20px;margin:0}.stats small{display:block;clear:both}td,th{font-size:12px}header{flex-wrap:wrap}}
+@media print{body{padding:0;font-size:12px}.inputs,.stats{grid-template-columns:repeat(3,1fr)}main{grid-template-columns:1.15fr 1fr}button{display:none}article{padding:10px;break-inside:avoid}.stats article,.stats small,.stats strong{color:#153b3f;background:white}label,select,input{font-size:11px}input{width:65px}}
+</style><style></style><link rel="stylesheet" href="study.css"><div class="study-bar"><a href="./#economics">← THOTH studies</a><a href="./#files">Files ↗</a></div>
+<header><div><div class="flag">THOTH &nbsp; / &nbsp; HARDWARE ECONOMICS &nbsp; / &nbsp; 20 DEC 2026</div><h1>When does a custom carrier pay off?</h1></div><button id="reset">Reset example</button></header>
+<p>Complete handheld with Wi-Fi and 4 GB RAM. Both versions use custom electronics for power, controls and the USB cartridge bay. Only costs that change between the two are counted below. All manufacturing costs exclude VAT.</p>
+<div class="stats" aria-live="polite">
+<article>CM5 savings per unit<strong id="delta"></strong><small>Before one-time engineering</small></article>
+<article>Break-even volume<strong id="be"></strong><small>Units sold on this board revision</small></article>
+<article>Net CM5 savings<strong id="net"></strong><small id="qty"></small></article>
+</div>
+<main><article><h2>Production scenarios</h2>
+<table><thead><tr><th>Units</th><th>Required<br>saving each</th><th>Net CM5<br>saving each</th><th>Net saving<br>over run</th></tr></thead><tbody id="results"></tbody></table>
+<p><small>Negative savings favour the full Pi. Each row uses the same component prices to isolate the effect of volume. Substitute supplier quotes at each quantity before committing.</small></p></article>
+<article><h2>Can it sell at this price?</h2>
+<label>Retail price with VAT (€)<input id="price" type="number" value="299" min="1"></label>
+<label>VAT (%)<input id="vat" type="number" value="21" min="0"></label>
+<label>Target hardware gross margin (%)<input id="gm" type="number" value="35" min="0" max="100"></label>
+<p id="target"></p><p id="note"></p>
+<small>Recurring cost ceiling only. The remainder must cover the screen, power, storage as needed, cooling, boards, case, controls, assembly and test. Allow separately for development, distribution, taxes on profits and support.</small>
+</article></main>
+<div class="inputs">
+<article><h2>01 &nbsp; Compute and storage</h2>
+<label>CM5 model<select id="type"><option value="105">Wireless Lite</option><option value="140">Wireless 32 GB</option></select></label>
+<label>Pi 5 ($)<input type="number" min="0" value="110" id="pi"></label>
+<label>CM5 ($)<input type="number" min="0" value="105" id="cm"></label>
+<label>€ per US dollar<input type="number" min="0" step=".01" value=".90" id="fx"></label>
+<label>Storage saved (€)<input type="number" min="0" value="0" id="sd"></label>
+<small>Illustrative exchange rate. For euro quotes set it to 1 and enter euro prices. The 32 GB eMMC example assumes €10 saved on removable storage and its socket. Changing models restores the CM5 list price and storage estimate.</small></article>
+<article><h2>02 &nbsp; Recurring differences</h2>
+<label>Module connectors (€)<input type="number" min="0" value="3" id="socket"></label>
+<label>Added ports and protection (€)<input type="number" min="0" value="5" id="ports"></label>
+<label>Extra PCB and assembly (€)<input type="number" min="0" value="5" id="pcb"></label>
+<label>Adapters and cables saved (€)<input type="number" min="0" value="9" id="cable"></label>
+<label>Build minutes saved<input type="number" value="10" id="minutes"></label>
+<label>Labour (€/hour)<input type="number" min="0" value="30" id="labour"></label>
+<div class="row"><button id="simple">Simple Pi build</button><button id="base">Baseline</button><button id="complex">Many adapters</button></div>
+<small>Presets change adapters and labour time only. Allowances are engineering scenarios, not supplier quotes.</small></article>
+<article><h2>03 &nbsp; Extra development</h2>
+<label>Units sold<input id="volume" type="number" min="1" value="1500"></label>
+<label>Additional hours<input type="number" min="0" value="100" id="hours"></label>
+<label>Engineering (€/hour)<input type="number" min="0" value="60" id="rate"></label>
+<label>Extra revisions and tests (€)<input type="number" min="0" value="1500" id="tests"></label>
+<p id="dev"></p>
+<small>Only the extra CM5 work goes here. Leave the hourly rate at zero to compare cash outlay if you supply your own engineering time. Enter any extra compliance tests or prototype spins in the last field.</small>
+</article>
+</div>
+<article><h2>What would justify going beyond the CM5?</h2>
+<label>Additional development over a CM5 carrier (€)<input type="number" min="0" id="extra" value="75000"></label>
+<label>Fully loaded net manufacturing savings per good unit (€)<input type="number" id="save" value="15"></label>
+<p id="third"></p><small>Hypothetical hurdle for another system-on-module or a processor soldered directly to the board. Include RAM, flash, radios, power management, board layers, test and yield loss in a comparable per-unit quote. Include Linux bring-up, requalification and support changes in development.</small></article>
+<footer>Price references &nbsp; <a href="https://pip-assets.raspberrypi.com/categories/892-raspberry-pi-5/documents/RP-008348-DS-5-raspberry-pi-5-product-brief.pdf#page=3">Pi 5</a> · <a href="https://pip-assets.raspberrypi.com/categories/944-raspberry-pi-compute-module-5/documents/RP-008181-DS-13-cm5-product-brief.pdf#page=5">CM5</a> · <a href="https://sede.agenciatributaria.gob.es/Sede/iva/calculo-iva-repercutido-clientes/tipos-impositivos-iva.html">Spanish VAT</a>. Other inputs are editable planning assumptions. No accelerator, cartridge or separate radio is included in the compute prices.</footer>
+<script src="compute.js"></script></html>

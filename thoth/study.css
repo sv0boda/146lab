@@ -1,0 +1,6 @@
+.study-bar{display:flex;align-items:center;justify-content:space-between;flex:none;box-sizing:border-box;min-height:44px;padding:0 clamp(12px,3vw,34px);background:#10262c;color:#faf8ed;letter-spacing:.04em;font:600 12px ui-monospace,Menlo,monospace}
+.study-bar a{color:inherit;text-decoration:none;padding:14px 0}.study-bar a:last-child{color:#97ebcf}
+.study-bar a:hover{text-decoration:underline}.study-bar a:focus-visible{outline:2px solid #ff7042}
+@media print{.study-bar{display:none}}
+.study-bar + header{margin-top:14px}
+@media(max-width:640px){#layout text{font-size:7.25px}#layout text[fill="#fff"]{font-size:6px}#layout text[fill="#516a65"]{font-size:6px}.stats div{min-width:0}}

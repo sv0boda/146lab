@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THOTH / One cartridge, three bodies</title><link rel="icon" href="mark.svg"><meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f5f4ed;color:#153538;font:15px/1.45 system-ui,sans-serif;max-width:1090px;padding:24px}header,.toolbar,.stats,main{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+h1{font-size:clamp(23px,4vw,36px);line-height:1.13;margin:6px 0 12px;letter-spacing:-.04em}h2{font-size:19px;margin:0 0 8px}article{padding:18px;border:1px solid #d6ddd4;background:#fff;border-radius:14px;margin-top:12px;min-width:0}p{margin:6px 0 10px}small,footer{font-size:13px;color:#496468}code{font:bold 12px monospace;letter-spacing:.1em;color:#a33e19}a{color:#106966}button{font:inherit;background:#173c42;color:white;padding:6px 14px;border:none;border-radius:6px;cursor:pointer}
+input{accent-color:#147474}label{display:flex;align-items:center;gap:5px;font-size:14px}label:has(input[type=range]){justify-content:space-between;margin:9px 0;display:grid;grid-template-columns:42% 1fr 54px}output{text-align:right;font-size:14px;font-weight:bold}input[type=range]{width:100%;margin:0}
+main{align-items:stretch;gap:14px}main article{flex:1 1 350px}
+.stats{border-top:1px solid #cedcd7;padding-top:10px;margin-top:10px}.stats b{font-size:22px;display:block;letter-spacing:-.03em}.stats div{font-size:12px;color:#16524f}
+aside{background:#e2f1e9;padding:12px;border-radius:8px;margin:10px 0}aside.warn{background:#fff1df;color:#753610}
+.key{display:inline-block;width:11px;height:11px;border-radius:2px;margin:0 6px 0 10px}.key:first-child{margin-left:0}svg{display:block;width:100%;margin-top:8px}footer{margin-top:16px}
+@media(max-width:640px){body{padding:11px}article{padding:13px}.scroll{overflow:auto}svg{min-width:620px}.stats b{font-size:19px}}@media print{body{padding:0}header button,input[type=range]{display:none}article{break-inside:avoid}*{print-color-adjust:exact}}
+</style><style>@media(max-width:640px){.scroll #layout{min-width:0;max-height:53vh}.toolbar label{min-height:36px}.key{margin-left:3px}input[type=range]{min-height:34px}}</style><link rel="stylesheet" href="study.css"><div class="study-bar"><a href="./#platform">← THOTH studies</a><a href="./#files">Files ↗</a></div>
+<header><div><code>THOTH &nbsp; / &nbsp; PLATFORM STUDY</code><h1>One cartridge, three bodies</h1></div><button id="reset">Reset</button></header>
+<p>Reuse the Linux board in both handhelds. Test a much smaller host that runs a sensor cartridge independently.</p>
+<article>
+<div class="toolbar"><small><i class="key" style="background:#156861"></i>60 × 60 carrier target<i class="key" style="background:#a5e1cd"></i>CM5<i class="key" style="background:#f3844b"></i>H1 bay</small>
+<label><input type="checkbox" id="rotate" checked>Side-load on bike</label>
+<label><input type="checkbox" id="force">Try carrier on bike</label></div>
+<div class="scroll"><svg id="layout" viewBox="0 0 458 171" role="img" aria-label="Same-scale outline of two THOTH concepts and a Garmin-sized comparison with rear bay"></svg></div>
+<aside id="fit"></aside>
+<small>Rear plan in millimetres. Orange marks the whole 55.8 × 49.325 mm dock including guides. Shell outlines are external. Space for walls, latch, cable bends, battery, bar mount, cooling and seals still needs checking. The bike outline is a size reference, not a proposed Garmin modification.</small>
+</article>
+<main><article>
+<h2>How much power can a ride use?</h2>
+<label>Cell capacity<input id="cap" type="range" min="1000" max="8000" step="100" value="2500"><output id="ocap"></output></label>
+<label>Ride duration<input id="hrs" type="range" min="4" max="36" step="1" value="20"><output id="ohrs"></output></label>
+<label>Outdoor system<input id="field" type="range" min=".05" max="1.5" step=".05" value=".30"><output id="ofield"></output></label>
+<label>Linux time per hour<input id="duty" type="range" min="0" max="60" step="1" value="0"><output id="oduty"></output></label>
+<div class="stats"><div><b id="budget"></b>Allowed average</div><div><b id="used"></b>Modeled average</div><div><b id="time"></b>Estimated runtime</div></div>
+<aside id="power"></aside>
+<small>Assume 3.7 V nominal and 85% usable energy after losses. Outdoor power includes controller, display, sensors, logging and radio. Linux adds 4.5 W while active and zero when power is fully cut. Check the real draw including boot cycles, backlight, peaks and cold weather before making runtime claims.</small>
+</article><article>
+<h2>Where to draw the boundary</h2>
+<p><b>Both handhelds</b> use a common compute board and software. Connect separate display, controls and rear USB dock. Keep the display connection and external port placement out of the cartridge standard.</p>
+<p><b>Outdoor host</b> runs a small controller and a sunlight-readable display. A compatible navigation cartridge can record tracks and supply speed and turn cues. Keep the route available if the phone leaves range.</p>
+<p><b>Cartridge makers</b> declare data rate, maximum power and required features. Publish a simple low-power protocol and retain USB for the Linux handhelds. The outdoor host can decline a high-power module before enabling its main supply.</p>
+<p><b>First test</b> record one route with Linux entirely off, then view the same record on the handheld. Test grip, vibration and retention with an inert dummy first.</p>
+</article></main>
+<footer>Study assumptions, 20 December 2026. H1 and landscape dimensions are from the THOTH concept files. References include the <a href="https://pip-assets.raspberrypi.com/categories/944-raspberry-pi-compute-module-5/documents/RP-008180-DS-8-cm5-datasheet.pdf?disposition=inline">CM5 datasheet</a>, <a href="https://www.garmin.com/en-AU/compare/?compareProduct=798938">Edge 540 dimensions</a> and <a href="https://sharpdevices.com/memory-lcd/">Sharp Memory LCD</a>. The carrier footprint and outdoor power are design targets.</footer>
+<script src="platform.js"></script></html>

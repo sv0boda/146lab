@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THOTH / PocketTerm35 depth drawing</title><meta name="robots" content="noindex,nofollow"><link rel="icon" href="mark.svg"><link rel="stylesheet" href="study.css">
+<style>
+*{box-sizing:border-box}body{max-width:860px;margin:auto;background:#f8f8f2;font:17px/1.5 system-ui,sans-serif;color:#10262c}main{padding:5%}h1{font-size:clamp(28px,5vw,47px);line-height:1.04;letter-spacing:-.05em;margin:10px 0 18px}b{font:600 13px monospace;color:#983b19}svg{display:block;width:100%;margin:26px 0 18px}a{color:#175b54}small{display:block;font-size:14px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td{padding:8px 0;border-bottom:1px solid #bfcfc9}td:last-child{text-align:right;font-weight:bold}@page{size:A4;margin:16mm}@media print{body{font-size:11pt}main{padding:0}svg{width:164mm;print-color-adjust:exact}h1{font-size:24pt}a{color:inherit}}
+</style></head>
+<body><div class="study-bar"><a href="./#hardware">← THOTH studies</a><a href="pocketterm.html">3D view ↗</a></div>
+<main><b>THOTH &nbsp; / &nbsp; MECHANICAL STUDY</b><h1>PocketTerm35 cartridge fit</h1>
+<p>Below the Pi, the stock case steps down from 37 to 20 mm. The proposed dock uses 13.725 mm of that space. The regular cartridge stays inside the original rear profile.</p>
+<svg viewBox="0 0 164 94" role="img" aria-label="Two depth bars referenced to the front face. The lower assembly ends 3.275 mm inside the Pi section." font-family="Arial,sans-serif" font-size="4" fill="#10262c">
+<text x="5" y="6">Section at the Pi</text><text x="153" y="6" text-anchor="end">37 mm</text>
+<rect x="5" y="10" width="148" height="14" fill="#16383c"/>
+<text x="79" y="18.5" text-anchor="middle" fill="white">Stock housing</text>
+<text x="5" y="34">Section at the battery</text><text x="139.9" y="34" text-anchor="end">33.725 mm</text>
+<rect x="5" y="38" width="80" height="14" fill="#16383c"/>
+<rect x="85" y="38" width="8" height="14" fill="#69bfaf"/>
+<rect x="93" y="38" width="10.4" height="14" fill="#edb576"/>
+<rect x="103.4" y="38" width="36.5" height="14" fill="#ff7544"/>
+<text x="45" y="46.5" text-anchor="middle" fill="white">Stock housing</text>
+<text x="121.65" y="46.5" text-anchor="middle">Cartridge</text>
+<path d="M153 24v40M139.9 52v12" fill="none" stroke="#51696a" stroke-dasharray="1 1" stroke-width=".35"/>
+<path d="M139.9 61h13.1m-13.1-2v4m13.1-4v4" stroke="#10262c" fill="none" stroke-width=".4"/>
+<text x="153" y="70" text-anchor="end">3.275 mm spare</text>
+<path d="M89 52v8H56m42.2-8v16H56" fill="none" stroke="#10262c" stroke-width=".35"/>
+<text x="54" y="61.5" text-anchor="end">Interface allowance</text><text x="54" y="69.5" text-anchor="end">Dock and clearance</text>
+<path d="M5 80v4h50v-4" stroke="#10262c" stroke-width=".4" fill="none"/>
+<text x="5" y="91">50 mm print check</text><text x="153" y="91" text-anchor="end">Depths drawn at 4× on A4</text></svg>
+<table><tr><td>Front face to battery wall</td><td>20 mm</td></tr><tr><td>Reserved interface</td><td>2 mm</td></tr><tr><td>Dock floor and clearance</td><td>2.6 mm</td></tr><tr><td>Cartridge including ribs</td><td>9.125 mm</td></tr><tr><td>Total at the dock</td><td>33.725 mm</td></tr></table>
+<p>Allow 55 mm of straight travel below the case to remove the cartridge. Check the physical latch, connectors and fasteners before printing a working housing.</p>
+<small>Print A4 at 100% and check the scale bar. Compare the <a href="pocketterm-dock.step" download>THOTH dock STEP</a> with the <a href="https://docs.waveshare.com/PocketTerm35/Resources-And-Documents">Waveshare reference assembly</a> at their shared origin.</small>
+</main></body></html>

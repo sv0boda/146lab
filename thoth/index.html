@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THOTH H1 · Raspberry Pi 5 handheld · 146 Lab</title>
+<meta name="description" content="Explore a Raspberry Pi 5 handheld with a 3.5-inch display and a removable rear cartridge. Rotate the 3D model or pull the layers apart.">
+<meta property="og:image" content="https://www.146lab.com/thoth/preview.png">
+<link rel="license" href="Three-LICENSE.txt" title="Three.js">
+<link rel="license" href="Raspberry-Pi-LICENSE.txt" title="Raspberry Pi model">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142e32;background:radial-gradient(ellipse at 42% 42%,#faf9f6,#dbe4e3);font-family:Helvetica Neue,Arial,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh}
+header,footer{padding:18px 4vw;display:flex;align-items:center;justify-content:space-between;gap:12px}
+a{font:600 12px monospace;letter-spacing:.08em;color:#264346;text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:clamp(20px,3vw,34px);letter-spacing:-.05em;margin:6px 0 0}
+b{color:#e85427}
+p{font-size:14px;margin:6px 0 0;color:#4a6061}
+strong{font-size:clamp(17px,2.4vw,27px);letter-spacing:-.03em}
+#size{text-align:right}
+#pane{flex:1;min-height:220px;position:relative}
+canvas{display:block;touch-action:none;filter:drop-shadow(7px 12px 10px #1c333829);cursor:grab}
+canvas:active{cursor:grabbing}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;padding:12px 14px}
+button{border:none;background:#ffffffa8;color:#264346;border-radius:22px;font:600 14px Helvetica Neue,Arial;padding:10px 15px;cursor:pointer}
+button[aria-pressed=true]{background:#19393d;color:white}
+button:hover{box-shadow:0 0 0 2px #e75a2d}
+footer{min-height:78px;background:#ffffff67;font-size:14px;line-height:1.35}
+footer span{max-width:760px}
+small{font-size:13px;color:#496466}
+#loading{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+@media(max-width:680px){
+ footer{padding:12px 4vw;font-size:13px;min-height:86px}
+ small{display:none}
+ header p{font-size:12px}
+ button{font-size:13px;padding:11px 12px}
+ nav{gap:5px}
+ header{padding-bottom:6px}
+}
+@media(max-height:500px){
+ header,footer{padding:6px 3vw}
+ header p,small{display:none}
+ header div:first-child{display:flex;align-items:center;gap:10px}
+ h1{font-size:18px;margin:0}
+ #pane{min-height:140px}
+ nav{padding:6px;gap:4px}
+ button{padding:8px 11px;font-size:12px}
+ footer{min-height:48px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div><a href="/">← 146 LAB</a><h1>THOTH <b>H1</b></h1><p>Pi 5 handheld · Fit study</p></div>
+ <div id="size"><strong>36 mm shell</strong><p>39 mm with controls</p></div>
+</header>
+<div id="pane"><img id="loading" src="preview.png" alt="THOTH H1 handheld with a 3.5-inch screen, directional pad and four action buttons"></div>
+<nav id="views" aria-label="Model views"></nav>
+<footer><span id="caption" aria-live="polite">Raspberry Pi 5 handheld with a removable rear cartridge.</span><small id="hint" hidden>Drag to rotate · Scroll or pinch to zoom</small></footer>
+<script type="module">
+const caption=document.querySelector('#caption');
+caption.textContent='Preparing model…';
+import('./viewer.js').catch(()=>{caption.textContent='Unable to load the 3D viewer. Showing the handheld in a still image.'});
+</script>
+</body>
+</html>

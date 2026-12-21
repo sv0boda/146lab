@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10262c">
+<meta name="robots" content="noindex,nofollow">
+<title>Flipper Zero backpack — THOTH pre-study · 146 Lab</title>
+<meta name="description" content="From a $53 Linux backpack to a custom two-sided carrier. Explore the 3D models, board layouts and cost estimates behind THOTH’s first design decision.">
+<meta property="og:title" content="The Flipper Zero backpack — THOTH pre-study">
+<meta property="og:description" content="How much computer can you put behind a Flipper before it deserves its own screen?">
+<meta property="og:image" content="https://www.146lab.com/thoth/pre-study/base-front.png">
+<meta property="og:url" content="https://www.146lab.com/thoth/pre-study/">
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="../main.css">
+<link rel="stylesheet" href="study.css">
+<script defer src="study.js"></script>
+</head>
+<body id="top">
+<header><div class="wrap line">
+<a class="brand" href="../"><img width="29" height="29" alt="" src="../mark.svg"> THOTH <span>/ Pre-study</span></a>
+<nav aria-label="Pre-study"><a href="#start">Origins</a><a href="#layout">Layout</a><a href="#fit">Fit</a><a href="#cost">Costs</a><a href="#decision">Decision</a><a href="#files">Files ↓</a></nav>
+</div></header>
+<main>
+<div class="intro"><div class="wrap opening">
+<div class="pitch">
+<div class="stamp"><i></i> DESIGN 00 &nbsp; / &nbsp; DEC 2026 &nbsp; / &nbsp; PAUSED</div>
+<h1>Flipper Zero<br>backpack<span>.</span></h1>
+<p class="subtitle">When does an accessory deserve its own screen?</p>
+<p>We wanted to leave the backpack attached, plug it into a laptop at a hotel and share Wi-Fi with a phone. By the third layout we were building most of a second computer on its back.</p>
+<div class="actions"><a class="action" href="../backpack.html">Compare in 3D <b>↗</b></a><a class="quiet" href="#decision">Why we paused ↓</a></div>
+</div>
+<figure class="specimen" aria-label="Flipper with the D.1 backpack">
+<div class="photo">
+<div class="cross tl">+</div><div class="cross tr">+</div><div class="cross bl">+</div><div class="cross br">+</div>
+<a href="../backpack.html" aria-label="Open the 3D backpack viewer"><img id="product" fetchpriority="high" src="base-front.png" alt="Flipper Zero with the slim CM5 backpack behind its controls"></a>
+<span class="scale" id="view-label" aria-live="polite">A &nbsp; / &nbsp; 40.46 MM</span><span id="viewno">01 / 04</span>
+</div>
+<figcaption class="tabs" role="group" aria-label="Backpack views">
+<button data-photo="base-front" aria-pressed="true">Front</button>
+<button data-photo="base-rear" aria-pressed="false">Rear</button>
+<button data-photo="plus-rear" aria-pressed="false">Dual TPU</button>
+<button data-photo="../pack" aria-pressed="false">Layers</button>
+</figcaption>
+</figure>
+</div></div>
+
+<section class="wrap chapter" id="start">
+<div class="number">01<span></span> STARTING POINT</div>
+<div class="split">
+<h2>What could we<br>already buy?</h2>
+<div><p class="lead">The Flipper already had the buttons, infrared remote and sub-GHz radio. For travel we wanted Linux and a second Wi-Fi radio without an antenna board sticking out of the top.</p>
+<p>Binary-6 had solved the first mechanical problem. Its <a href="https://github.com/Chrismettal/flipper-zero-backpacks">open backpack design</a> folds the board behind the case. We used its outline as our starting constraint.</p></div>
+</div>
+<div class="options">
+<article><div class="tag">01 / WI-FI</div><h3><a href="https://www.elecrow.com/flipper-zero-wifi-backpack-esp32.html">ESP32 ↗</a><b>$35</b></h3>
+<p>For a Flipper app that needs Wi-Fi, this was the simplest answer. The ESP32 runs its own firmware. We wanted to run Linux networking tools too.</p></article>
+<article><div class="tag">02 / WI-FI</div><h3><a href="https://www.elecrow.com/flipper-zero-wifi-backpack-esp32-s2-mini-new-ic.html">S2 Mini ↗</a><b>$38</b></h3>
+<p>The revised board uses an ESP32-S2-MINI-2. It keeps the low profile and the same basic role. We still needed a Linux host.</p></article>
+<article><div class="tag">03 / LINUX</div><h3><a href="https://www.elecrow.com/flipper-zero-raspberry-pi-backpack.html">Pi Zero 2 W ↗</a><b>$53</b></h3>
+<p>The price includes a Pi, clock and printed case. It talks to the Flipper over UART. One onboard Wi-Fi radio and no exposed PCIe left little room for our next two ideas.</p></article>
+</div>
+<p class="fine">Binary-6 retail listings on Elecrow in US dollars. These prices tell us what a buyer could spend. The maker’s production costs, margins and order quantities are unknown.</p>
+
+<div class="route">
+<h3>One hotel connection, two devices</h3>
+<div class="diagram" aria-label="Proposed travel router signal path">
+<div>Hotel Wi-Fi<small>Internet access</small></div><b>→</b>
+<div>ESP32-C5<small>2.4 or 5 GHz</small></div><b>→</b>
+<div>Pi Zero 2 W<small>Linux routing</small></div><b>→</b>
+<div class="outputs"><span>Mac · USB</span><span>Phone · Wi-Fi</span></div>
+</div>
+<p>We wanted the Mac cable to power the pack and carry data while the Pi served a private hotspot. A second radio could take the hotel connection. The C5 driver, captive portal, simultaneous routing and peak current all needed a bench test.</p>
+<div class="links"><a href="../original.pdf">A · Ethernet layout PDF</a><a href="../usb-c.pdf">B · USB networking PDF</a></div>
+</div>
+</section>
+
+<section class="module" id="layout"><div class="wrap chapter">
+<div class="number">02<span></span> CARRIER DESIGN</div>
+<div class="split"><h2>One board.<br>Two faces.</h2>
+<div><p class="lead">An Ethernet jack pushed the first layout to 88 × 56 mm. Moving laptop networking to USB let us return to a 66.42 × 48.11 mm board outline.</p>
+<p>Then we wanted a removable accelerator. A Compute Module 5 gave us a PCIe lane. The first sketch used a ribbon cable. We replaced it with a 60-pin connector so the optional board could sit directly over the carrier.</p>
+<div class="links"><a href="../cm5.pdf">C · CM5 and ribbon PDF</a><a href="../snap.pdf">D · Snap-on dock PDF</a></div></div></div>
+<div class="boards">
+<figure><a href="compute.svg"><img src="compute.svg" alt="Outer face. CM5 fills the left side with USB-C and the dock on the right."></a><figcaption><b>Outer face</b> · Compute and dock</figcaption></figure>
+<figure><a href="radio.svg"><img src="radio.svg" alt="Inner face. ESP32-C5 above LoRa, power supply and bus isolation to the right."></a><figcaption><b>Inner face</b> · Radios and power</figcaption></figure>
+</div>
+<p class="fine">D.3 placement drawings viewed from the CM5 side. The dashed outline on the radio face reserves space around the larger WROOM module. Open either drawing to inspect it at full size.</p>
+<div class="notes">
+<details open><summary>What stays on when unplugged?</summary>
+<p>Our target was to wake the C5 on demand from the Flipper over UART, with the C5 controlling the RAK3172 LoRa radio. Linux and the dock would stay off until a suitable USB-C supply or power bank was connected. We left the Flipper’s own port free for charging and data. Shared charging was an earlier idea. We never validated the current budget or isolation.</p></details>
+<details><summary>Why does the accelerator need a second board?</summary>
+<p>The base needs one double-sided carrier. The proposed 64 × 40 mm daughterboard replaces its lid and holds a dual Edge TPU card, a PCIe switch to serve both accelerators, and local power circuits. We kept the removable card from the Pineboards concept. The full Pi 5 adapter was too large.</p>
+<p>The dock reserves PCIe, USB 3, GPIO and switched power. Treat it as a power-off connection. Signal integrity, retention and safe sequencing are open questions. The later handheld uses USB for its removable cartridges.</p></details>
+<details><summary>Could owners supply a CM4 or CM5?</summary>
+<p>That was the cost-saving proposal. We would give up USB 3 on CM4 and check both modules’ pin assignments, power, boot behaviour and thermal clearances on a shared carrier. The layouts below model a CM5. The universal kit exists only in the cost study.</p></details>
+</div>
+<div class="links"><a href="../two-boards.pdf">D.2 · Both PCBs PDF</a><a href="../board.pdf">D.3 · Revised carrier PDF</a><a href="../layout.kicad_pcb" download>KiCad placement ↓</a></div>
+</div></section>
+
+<section class="wrap chapter" id="fit">
+<div class="number">03<span></span> FIT STUDY</div>
+<div class="split"><h2>Nearly twice the depth of a Flipper.</h2>
+<div><p class="lead">The bare Flipper measures 25.60 mm from its rear face to the front button. The expanded model reaches 49.16 mm without a sleeve or an extra battery.</p>
+<p>We preserved the board outline. The depth grew behind it. The two D.1 models below use the original radio layout, before we changed the module in D.3.</p></div></div>
+<div class="profiles">
+<figure><img loading="lazy" src="base-side.png" alt="Side profile of the basic backpack on the Flipper"><figcaption><span class="tag">A / EVERYDAY</span><strong>40.46 mm</strong><span>+14.86 mm</span></figcaption></figure>
+<figure><img loading="lazy" src="plus-side.png" alt="Side profile with a deeper, removable accelerator housing"><figcaption><span class="tag">B / DUAL TPU</span><strong>49.16 mm</strong><span>+23.56 mm</span></figcaption></figure>
+</div>
+<div class="links"><a href="../backpack.html">Rotate and separate both models ↗</a><a href="../backpack.step" download>Everyday STEP ↓</a><a href="../expanded.step" download>Dual TPU STEP ↓</a></div>
+<div class="wide test">
+<a href="../print.html" class="picture"><img loading="lazy" src="../print.png" alt="Tray, WROOM gauge, CM5 gauge and loose lid separated for inspection"></a>
+<div><div class="tag">D.3 / UNPOWERED FIT TEST</div><h3>Would the larger radio fit?</h3>
+<p>The ESP32-C5-WROOM-1U-N8R8 replaces the smaller MINI in the placement study. A 3.45 mm shield plus 0.15 mm of solder leaves just <b>0.40 mm</b> in the 4 mm cavity. The earlier heat spreader had only <b>0.08 mm</b> of nominal clearance under its lid.</p>
+<p>We checked the four solids for overlap in CAD. The next step is a physical print to check grip, warping and fit. The loose lid and gauges omit the latch, cables and working ports.</p>
+<div class="links"><a href="../print.html">Explode the fit test ↗</a><a href="../backpack.zip" download>Print four STLs ↓</a></div></div>
+</div>
+</section>
+
+<section class="wrap chapter" id="cost">
+<div class="number">04<span></span> COST STUDY</div>
+<div class="split"><h2>Could volume make it work?</h2>
+<div><p class="lead">Two CM5 backpacks came to €714–992 in our JLCPCB scenario, delivered to Spain. That’s €357–496 each before buying a Flipper or adding the accelerator.</p>
+<p>The estimate includes assembly on both sides, a Pi for each unit, antennas, housing, cooling, delivery and a VAT allowance. We then asked what would happen if owners brought their own Pi and we shared setup costs across a batch.</p>
+<a class="arrow" href="../prototypes.xlsx" download>Compare the two-unit estimates ↓</a></div></div>
+<div class="ledger">
+<div class="line"><h3>Universal backpack kit</h3><span class="tag">MODEL / EUR</span></div>
+<p>Includes the populated carrier, nylon case, antennas, mounting, packing and programming. Buyers supply both the Flipper and the compute module. The accelerator is extra.</p>
+<table>
+<caption>Estimated manufacturing cost and cash needed for each batch</caption>
+<thead><tr><th scope="col">Kits</th><th scope="col">Per kit</th><th scope="col">Inventory</th><th scope="col">With pilot<br>+ reserve</th></tr></thead>
+<tbody>
+<tr><th scope="row">20</th><td>€89.86</td><td>€1,797</td><td>€2,679</td></tr>
+<tr><th scope="row">50</th><td>€78.38</td><td>€3,919</td><td>€5,013</td></tr>
+<tr><th scope="row">100</th><td>€73.90</td><td>€7,390</td><td>€8,831</td></tr>
+<tr><th scope="row">1,500</th><td>€67.82</td><td>€101,735</td><td>€112,610</td></tr>
+</tbody>
+</table>
+<div class="cost-detail">
+<div class="batchrow"><label for="quantity">Cost breakdown</label>
+<select id="quantity"><option value="20">20 kits</option><option value="50">50 kits</option><option value="100">100 kits</option><option value="1500">1,500 kits</option></select></div>
+<div aria-live="polite">
+<div class="stack" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="breakdown"><div>PCB &amp; assembly<strong>€23.77</strong></div><div>Components<strong>€41.52</strong></div><div>Finishing<strong>€24.57</strong></div></div>
+<p id="example"></p>
+</div></div>
+<p class="fine">December 2026 estimates using $1.0704 per euro. The last column adds a 10% inventory reserve and $751.53 for two prototypes and test modules. Figures exclude engineering, compliance, tooling, tax, returns and unsold units. Quantities above 20 require a manual quote. Totals use unrounded inputs.</p>
+<a class="arrow" href="../elecrow.xlsx" download>Download the Elecrow cost model ↓</a>
+</div>
+<div class="split result"><h3>Where the savings stop</h3>
+<div><p>Moving from 20 to 1,500 kits saves about €22 per unit. Most of that saving comes from spreading board fabrication and assembly costs. Even at 1,500, components and finishing alone cost about €63 per kit.</p>
+<p>That leaves a difficult proposition. A customer who wants Linux can already buy a $53 backpack with a Pi inside. Our kit would cost more to make before we even put a Pi in it. The dock and second radio would have to earn that premium.</p></div></div>
+</section>
+
+<section class="module" id="decision"><div class="wrap chapter">
+<div class="number">05<span></span> DESIGN DECISION &nbsp; / &nbsp; PAUSED</div>
+<div class="split"><h2>What did we still need the Flipper for?</h2>
+<div><p class="lead">For someone who carries a Flipper every day, reusing its controls, infrared and radios makes sense. For someone buying a Linux handheld, it meant paying for a second device just to operate the first.</p>
+<p>We wanted to read network status, choose an accessory and use it without reaching for a phone. After adding compute, radios, external power and an enclosure, we were still designing around a screen we hadn’t chosen.</p>
+<p>We kept the idea of interchangeable hardware and moved it into a standalone handheld. That gives us freedom over the display, controls and battery. It also adds work. We haven’t shown that the standalone product will cost less.</p></div></div>
+<div class="return">
+<h3>What would bring the backpack back?</h3>
+<ol>
+<li><b>Prove the travel use case.</b> Use the stock Pi backpack and a second radio to test laptop networking and phone Wi-Fi together. Record peak power and reconnect behaviour.</li>
+<li><b>Try the shape.</b> Print the D.3 gauges. Check the grip and port access on a bare Flipper before investing in a routed board.</li>
+<li><b>Find the reason to pay more.</b> Ask existing owners which task needs the dock. Price a simpler single-radio or dockless version against the $53 baseline and get a manufacturing quote.</li>
+</ol>
+</div>
+<a class="action" href="../">Continue to the THOTH handheld <b>→</b></a>
+</div></section>
+
+<section class="wrap chapter" id="files">
+<div class="number">06<span></span> STUDY FILES</div>
+<h2>Pick up the work.</h2>
+<p>These are packaging studies. The KiCad files contain placement zones only. No nets, pads or traces have been released for fabrication. Use the printed parts unpowered.</p>
+<div class="library">
+<div><h3>Models &amp; fit</h3>
+<a href="../backpack.html">D.1 · Compare assemblies <span>3D ↗</span></a>
+<a href="backpack.glb" download>Everyday <span>GLB ↓</span></a>
+<a href="expanded.glb" download>Dual TPU <span>GLB ↓</span></a>
+<a href="../backpack.step" download>Everyday <span>STEP ↓</span></a>
+<a href="../expanded.step" download>Dual TPU <span>STEP ↓</span></a>
+<a href="../print.html">D.3 · Exploded fit test <span>3D ↗</span></a>
+<a href="test-assembly.step" download>Tray, lid and gauges <span>STEP ↓</span></a>
+<a href="../backpack.zip" download>Print set and guide <span>ZIP ↓</span></a></div>
+<div><h3>Board revisions</h3>
+<a href="../original.pdf">A · Pi Zero + RJ45 <span>PDF</span></a>
+<a href="../usb-c.pdf">B · USB-C networking <span>PDF</span></a>
+<a href="../cm5.pdf">C · Compute Module <span>PDF</span></a>
+<a href="../snap.pdf">D · Snap-on connector <span>PDF</span></a>
+<a href="../two-boards.pdf">D.2 · Two-board plan <span>PDF</span></a>
+<a href="carrier.kicad_pcb" download>D.2 · Carrier <span>KiCad ↓</span></a>
+<a href="expansion.kicad_pcb" download>D.2 · Expansion <span>KiCad ↓</span></a>
+<a href="../board.pdf">D.3 · WROOM fit <span>PDF</span></a>
+<a href="../layout.kicad_pcb" download>D.3 · Carrier <span>KiCad ↓</span></a></div>
+<div><h3>Budgets</h3>
+<a href="../budget.xlsx" download>One EU prototype + add-on <span>XLSX ↓</span></a>
+<a href="../prototypes.xlsx" download>Two CM5 backpacks <span>XLSX ↓</span></a>
+<a href="../sourcing.xlsx" download>PCBWay · MINI sourcing <span>XLSX ↓</span></a>
+<a href="../production.xlsx" download>100 and 150 units <span>XLSX ↓</span></a>
+<a href="../pilot.xlsx" download>Elecrow · Pilot <span>XLSX ↓</span></a>
+<a href="../elecrow.xlsx" download>Elecrow · 20–1,500 kits <span>XLSX ↓</span></a></div>
+</div>
+<p class="fine">The GLB files use metres. The STEP and print files use millimetres. Print A4 templates at 100% and check the scale bar. We adapted the <a href="https://github.com/Chrismettal/flipper-zero-backpacks/blob/master/pcb/Raspberry/Raspberry.kicad_pcb">Binary-6 board outline</a> under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> and repositioned the <a href="https://github.com/flipperdevices/flipperzero-3d-models/blob/dff3b17f58a3ec59b8d7104d6c37f450691758a4/flipper-zero/body-3d/flipper-zero-body-3d.stp">Flipper Devices body</a> under <a href="../Flipper-license.txt">GPL-3.0</a>.</p>
+</section>
+</main>
+<footer><div class="wrap line"><a class="brand" href="../"><img src="../mark.svg" width="24" height="24" alt=""> THOTH studies</a>
+<div class="links"><a href="../credits.txt">Sources</a><a href="../three-license.txt">Three.js licence</a><a href="#top">Back to top ↑</a></div>
+</div></footer>
+</body></html>
